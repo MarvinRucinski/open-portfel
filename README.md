@@ -29,6 +29,31 @@ Zrzuty ekranu pokazują wbudowane **dane przykładowe**.
 
 ## Szybki start
 
+### Z agentem AI (najprościej)
+
+Sklonuj repo, otwórz folder w Claude Code (albo innym agencie, np. Codex, Cursor) i wklej poniższy prompt. Plik [`CLAUDE.md`](CLAUDE.md) opisuje agentowi strukturę danych, więc potem możesz prosić go o import, dodanie waloru czy zmianę portfela wzorcowego.
+
+```text
+Uruchom aplikację Open Portfel z tego repozytorium.
+
+1. Sprawdź, czy jest Node.js 22 lub nowszy (`node -v`). Jeśli nie, powiedz mi, jak go zainstalować – nie instaluj niczego globalnie bez pytania.
+2. Uruchom `npm install`.
+3. Uruchom `npm run dev` w tle i poczekaj, aż w logach pojawi się „API: http://localhost:5181” i adres Vite.
+4. Otwórz http://localhost:5180 (jeśli masz przeglądarkę, sprawdź, czy Podsumowanie pokazuje dane przykładowe bez błędów).
+5. Przeczytaj CLAUDE.md i krótko wyjaśnij mi, gdzie trzymam własne dane (`data/`), jak zaimportować pliki z XTB, mBanku i Revoluta oraz jak ustawić portfel wzorcowy do rebalancingu.
+
+Nie commituj niczego z katalogów data/, imports/ ani cache/ – to moje prywatne dane.
+```
+
+Gdy już masz własne dane, typowe polecenia dla agenta:
+
+- „Zaimportuj plik `~/Downloads/xtb.xlsx` do konta XTB”.
+- „Dodaj zakup 1 uncji złota za 15 000 zł z 10.12.2026”.
+- „Ustaw portfel wzorcowy: 60% akcje rozwinięte, 20% obligacje skarbowe PL, 10% złoto, 10% akcje PL”.
+- „Ile mam dokupić, jeśli wpłacę 5000 zł?”.
+
+### Ręcznie
+
 Wymagania: **Node.js 22+** (testowane na 24) i npm.
 
 ```bash
@@ -62,29 +87,6 @@ npm run import -- <plik> [--portfolio dlugo] [--account "XTB"] [--commit]
 npm run check        # konta: aktywa, gotówka, zgodność z portalami
 npm run typecheck
 ```
-
-## Uruchomienie z agentem AI
-
-Najprościej: otwórz folder w Claude Code (albo innym agencie, np. Codex, Cursor) i wklej poniższy prompt. Plik [`CLAUDE.md`](CLAUDE.md) opisuje agentowi strukturę danych, więc potem możesz prosić go o import, dodanie waloru czy zmianę portfela wzorcowego.
-
-```text
-Uruchom aplikację Open Portfel z tego repozytorium.
-
-1. Sprawdź, czy jest Node.js 22 lub nowszy (`node -v`). Jeśli nie, powiedz mi, jak go zainstalować – nie instaluj niczego globalnie bez pytania.
-2. Uruchom `npm install`.
-3. Uruchom `npm run dev` w tle i poczekaj, aż w logach pojawi się „API: http://localhost:5181” i adres Vite.
-4. Otwórz http://localhost:5180 (jeśli masz przeglądarkę, sprawdź, czy Podsumowanie pokazuje dane przykładowe bez błędów).
-5. Przeczytaj CLAUDE.md i krótko wyjaśnij mi, gdzie trzymam własne dane (`data/`), jak zaimportować pliki z XTB, mBanku i Revoluta oraz jak ustawić portfel wzorcowy do rebalancingu.
-
-Nie commituj niczego z katalogów data/, imports/ ani cache/ – to moje prywatne dane.
-```
-
-Gdy już masz własne dane, typowe polecenia dla agenta:
-
-- „Zaimportuj plik `~/Downloads/xtb.xlsx` do konta XTB”.
-- „Dodaj zakup 1 uncji złota za 15 000 zł z 10.12.2026”.
-- „Ustaw portfel wzorcowy: 60% akcje rozwinięte, 20% obligacje skarbowe PL, 10% złoto, 10% akcje PL”.
-- „Ile mam dokupić, jeśli wpłacę 5000 zł?”.
 
 ## Jak to działa
 
