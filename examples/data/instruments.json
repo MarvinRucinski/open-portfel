@@ -1,0 +1,81 @@
+{
+ "ETFBW20TR": {
+  "ticker": "ETFBW20TR",
+  "name": "ETFBW20TR",
+  "type": "ETF GPW",
+  "currency": "PLN",
+  "source": {
+   "kind": "yahoo",
+   "symbol": "ETFBW20TR.WA"
+  },
+  "tag": "Akcje PL",
+  "aliases": {
+   "xtb": "ETFBW20TR.PL",
+   "mbank": "ETFBW20TR"
+  }
+ },
+ "LSE_VUSA.L": {
+  "ticker": "LSE_VUSA.L",
+  "name": "Vanguard S&P 500 UCITS ETF (VUSA.L)",
+  "type": "ETF zagraniczny",
+  "currency": "GBP",
+  "source": {
+   "kind": "yahoo",
+   "symbol": "VUSA.L"
+  },
+  "tag": "Akcje rynków rozwiniętych",
+  "aliases": {
+   "mbank": "VUSA LN ETF"
+  }
+ },
+ "BORSE_EXUS.DE": {
+  "ticker": "BORSE_EXUS.DE",
+  "name": "Xtrackers MSCI World ex USA UCITS ETF 1C USD (EXUS.DE)",
+  "type": "ETF zagraniczny",
+  "currency": "EUR",
+  "source": {
+   "kind": "yahoo",
+   "symbol": "EXUS.DE"
+  },
+  "tag": "Akcje rynków rozwiniętych",
+  "aliases": {
+   "xtb": "EXUS.DE"
+  }
+ },
+ "OSP_EDO0735": {
+  "ticker": "OSP_EDO0735",
+  "name": "EDO0735",
+  "type": "Obligacje skarbowe",
+  "currency": "PLN",
+  "source": {
+   "kind": "bond",
+   "series": "EDO0735"
+  },
+  "tag": "Obligacje skarbowe PL"
+ },
+ "SUR_MONETA_ZLOTA_SZT1oz": {
+  "ticker": "SUR_MONETA_ZLOTA_SZT1oz",
+  "name": "Sztabka Złota - 1 oz",
+  "type": "Złoto fizyczne",
+  "currency": "PLN",
+  "source": {
+   "kind": "gold",
+   "ounces": 1
+  },
+  "tag": "Złoto"
+ },
+ "WAL_BTC": {
+  "ticker": "WAL_BTC",
+  "name": "Bitcoin (BTC)",
+  "type": "Kryptowaluta",
+  "currency": "USD",
+  "source": {
+   "kind": "yahoo",
+   "symbol": "BTC-USD"
+  },
+  "tag": "Kryptowaluty",
+  "aliases": {
+   "revolut": "BTC"
+  }
+ }
+}

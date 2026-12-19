@@ -1,0 +1,18 @@
+node_modules
+dist
+cache
+imports
+web/public/guides/
+
+# personal data – only generic reference files from data/ are in the repo;
+# a fresh clone runs on demo data from examples/data/
+data/*
+!data/bonds.json
+!data/benchmarks.json
+!data/export-instructions.md
+
+# personal agent skill (account numbers, balances)
+.claude/skills/raporty-z-portali/
+.claude/settings.local.json
+.DS_Store
+*.tmp

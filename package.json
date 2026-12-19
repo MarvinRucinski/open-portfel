@@ -1,0 +1,57 @@
+{
+  "name": "open-portfel",
+  "version": "0.1.0",
+  "description": "Lokalna alternatywa dla myfund: śledzenie portfela inwestycyjnego, stopy zwrotu TWR/MWR, benchmarki i rebalancing (XTB, mBank, Revolut, obligacje skarbowe, IKE/IKZE).",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/MarvinRucinski/open-portfel.git"
+  },
+  "keywords": [
+    "portfel inwestycyjny",
+    "rebalancing",
+    "myfund",
+    "portfolio tracker",
+    "xtb",
+    "mbank",
+    "ike",
+    "ikze",
+    "obligacje skarbowe",
+    "twr",
+    "mwr",
+    "xirr"
+  ],
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "concurrently -k -n api,web \"tsx watch src/server/index.ts\" \"vite\"",
+    "start": "concurrently -k -n api,web \"tsx src/server/index.ts\" \"vite\"",
+    "migrate:myfund": "tsx scripts/migrate-myfund.ts",
+    "prices": "tsx scripts/refresh-prices.ts",
+    "report": "tsx scripts/report.ts",
+    "import": "tsx scripts/import.ts",
+    "typecheck": "tsc --noEmit",
+    "check": "tsx scripts/check-accounts.ts"
+  },
+  "dependencies": {
+    "@hono/node-server": "^2.1.13",
+    "echarts": "^6.1.0",
+    "echarts-for-react": "^3.1.0",
+    "hono": "^5.0.3",
+    "iconv-lite": "^0.7.3",
+    "lucide-react": "^1.94.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "xlsx": "^0.18.5"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "concurrently": "^10.1.0",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.4"
+  }
+}

@@ -1,0 +1,83 @@
+[
+ {
+  "id": "sp500",
+  "name": "S&P 500 (iShares SXR8, w PLN)",
+  "kind": "yahoo",
+  "symbol": "SXR8.DE",
+  "currency": "EUR"
+ },
+ {
+  "id": "world",
+  "name": "MSCI World (iShares IWDA, w PLN)",
+  "kind": "yahoo",
+  "symbol": "IWDA.AS",
+  "currency": "EUR"
+ },
+ {
+  "id": "acwi",
+  "name": "MSCI ACWI (iShares IUSQ, w PLN)",
+  "kind": "yahoo",
+  "symbol": "IUSQ.DE",
+  "currency": "EUR"
+ },
+ {
+  "id": "wig20tr",
+  "name": "WIG20TR (ETF Beta ETFBW20TR)",
+  "kind": "yahoo",
+  "symbol": "ETFBW20TR.WA",
+  "currency": "PLN"
+ },
+ {
+  "id": "mwig40tr",
+  "name": "mWIG40TR (ETF Beta ETFBM40TR)",
+  "kind": "yahoo",
+  "symbol": "ETFBM40TR.WA",
+  "currency": "PLN"
+ },
+ {
+  "id": "cpi",
+  "name": "Inflacja CPI",
+  "kind": "cpi"
+ },
+ {
+  "id": "const8",
+  "name": "Stała stopa 8% p.a.",
+  "kind": "const",
+  "rate": 8,
+  "editable": true
+ },
+ {
+  "id": "lokata",
+  "name": "Lokata (stopa ref. NBP − 1 pp)",
+  "kind": "nbp",
+  "spread": 1
+ },
+ {
+  "id": "edo",
+  "name": "Obligacje (CPI + 1,5%, przybliżenie EDO)",
+  "kind": "cpi",
+  "margin": 1.5
+ },
+ {
+  "id": "6040",
+  "name": "Portfel 60/40 (ACWI / obligacje)",
+  "kind": "mix",
+  "parts": [
+   {
+    "id": "acwi",
+    "weight": 0.6
+   },
+   {
+    "id": "edo",
+    "weight": 0.4
+   }
+  ]
+ },
+ {
+  "id": "cpiplus",
+  "name": "Inflacja + 3% p.a.",
+  "kind": "cpi",
+  "margin": 8,
+  "editable": true
+ }
+]

@@ -1,0 +1,70 @@
+{
+ "portfolios": [
+  {
+   "id": "dlugo",
+   "name": "Długoterminowy",
+   "currency": "PLN"
+  },
+  {
+   "id": "ofens",
+   "name": "Ofensywny",
+   "currency": "PLN"
+  }
+ ],
+ "groups": [
+  {
+   "id": "razem",
+   "name": "Wszystkie portfele",
+   "members": [
+    "dlugo",
+    "ofens"
+   ]
+  }
+ ],
+ "accounts": [
+  {
+   "portfolio": "dlugo",
+   "name": "Konto maklerskie IKE",
+   "kind": "IKE",
+   "broker": "mbank"
+  },
+  {
+   "portfolio": "dlugo",
+   "name": "XTB",
+   "kind": "regular",
+   "broker": "xtb"
+  },
+  {
+   "portfolio": "dlugo",
+   "name": "Obligacje skarbowe",
+   "kind": "bonds",
+   "broker": "pkobp"
+  },
+  {
+   "portfolio": "dlugo",
+   "name": "Złoto fizyczne",
+   "kind": "physical"
+  },
+  {
+   "portfolio": "dlugo",
+   "name": "Gotówka",
+   "kind": "regular",
+   "broker": "other"
+  },
+  {
+   "portfolio": "ofens",
+   "name": "Krypto",
+   "kind": "crypto",
+   "broker": "revolut",
+   "cashAccount": "Gotówka"
+  },
+  {
+   "portfolio": "ofens",
+   "name": "Gotówka",
+   "kind": "regular",
+   "broker": "other"
+  }
+ ],
+ "goldSellSpreadPct": 5,
+ "cashTag": "Gotówka"
+}

@@ -1,0 +1,50 @@
+{
+ "models": [
+  {
+   "scope": "razem",
+   "portfolios": {
+    "dlugo": 95,
+    "ofens": 5
+   },
+   "targets": []
+  },
+  {
+   "scope": "dlugo",
+   "targets": [
+    {
+     "tag": "Akcje PL",
+     "target": 15
+    },
+    {
+     "tag": "Akcje rynków rozwiniętych",
+     "target": 45
+    },
+    {
+     "tag": "Obligacje skarbowe PL",
+     "target": 25
+    },
+    {
+     "tag": "Złoto",
+     "target": 15
+    },
+    {
+     "tag": "Gotówka",
+     "target": 0
+    }
+   ]
+  },
+  {
+   "scope": "ofens",
+   "targets": [
+    {
+     "tag": "Kryptowaluty",
+     "target": 100
+    },
+    {
+     "tag": "Gotówka",
+     "target": 0
+    }
+   ]
+  }
+ ]
+}
