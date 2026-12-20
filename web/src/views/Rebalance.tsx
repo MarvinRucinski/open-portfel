@@ -176,6 +176,7 @@ export function Rebalance({ onChange }: { onChange: () => void }) {
       {res && (
         <WeightsPie
           rows={rows}
+          cashLabel={cashTag}
           top={
             isGroupModel && (
               <div className="pw-stack-wrap" title="Cel każdego tagu = suma (waga portfela × waga tagu w tym portfelu)">
@@ -459,10 +460,14 @@ function Stepper({ value, onChange }: { value: number; onChange: (v: number) => 
 const autoBand = (target: number) => Math.round(Math.min(5, 0.25 * target) * 100) / 100;
 
 /** Two rings: outer = target weights from the model portfolio, inner = current weights. */
-function WeightsPie({ rows, compact, extra, top }: { rows: any[]; compact?: boolean; extra?: React.ReactNode; top?: React.ReactNode }) {
+function WeightsPie({ rows, compact, extra, top, cashLabel = 'Gotówka' }: { rows: any[]; compact?: boolean; extra?: React.ReactNode; top?: React.ReactNode; cashLabel?: string }) {
   const items = rows.map((r: any, k: number) => ({ ...r, color: colorFor(r.tag, k) }));
+  // current shares are % of assets + free cash, so the rest of the inner pie is uninvested cash
+  const cashPct = Math.max(0, 100 - items.reduce((s: number, r: any) => s + r.actualPct, 0));
   const tip = (p: any) => {
-    const r = items.find((x) => x.tag === p.name)!;
+    if (p.seriesName === 'Teraz' && p.name === cashLabel) return `<b>${cashLabel}</b><br/>Teraz: ${num(cashPct, 1)}% (wolna gotówka do zainwestowania)`;
+    const r = items.find((x) => x.tag === p.name);
+    if (!r) return '';
     const diff = r.actualPct - r.target;
     return `<b>${r.tag}</b><br/>Cel: ${num(r.target, 1)}% (± ${num(r.band, 1)} pp)<br/>Teraz: ${num(r.actualPct, 1)}% <span style="color:${Math.abs(diff) > r.band ? '#dc2626' : '#059669'}">(${diff >= 0 ? '+' : ''}${num(diff, 1)} pp)</span>`;
   };
@@ -486,8 +491,11 @@ function WeightsPie({ rows, compact, extra, top }: { rows: any[]; compact?: bool
         radius: ['0%', '50%'],
         center: ['50%', '52%'],
         itemStyle: { borderColor: '#fff', borderWidth: 2 },
-        label: { show: true, position: 'inside', formatter: (p: any) => (p.percent >= 6 ? `${num(p.value, 0)}%` : ''), fontSize: 11, color: '#fff', fontWeight: 600 },
-        data: items.filter((r) => r.actualPct > 0.05).map((r) => ({ name: r.tag, value: +r.actualPct.toFixed(2), itemStyle: { color: r.color, opacity: 0.85 } })),
+        label: { show: true, position: 'inside', formatter: (p: any) => (p.percent >= 5 ? `${num(p.value, 0)}%` : ''), fontSize: 11, color: '#fff', fontWeight: 600 },
+        data: [
+          ...items.filter((r) => r.actualPct > 0.05).map((r) => ({ name: r.tag, value: +r.actualPct.toFixed(2), itemStyle: { color: r.color, opacity: 0.85 } })),
+          ...(cashPct > 0.05 ? [{ name: cashLabel, value: +cashPct.toFixed(2), itemStyle: { color: colorFor('Gotówka'), opacity: 0.85 } }] : []),
+        ],
       },
     ],
   };
