@@ -31,6 +31,7 @@
     "report": "tsx scripts/report.ts",
     "import": "tsx scripts/import.ts",
     "typecheck": "tsc --noEmit",
+    "test": "node --import tsx --test src/engine/tax.test.ts",
     "check": "tsx scripts/check-accounts.ts"
   },
   "dependencies": {

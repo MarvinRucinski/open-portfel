@@ -10,9 +10,11 @@ import { Rebalance } from "./views/Rebalance";
 import { Tags } from "./views/Tags";
 import { Operations } from "./views/Operations";
 import { Import } from "./views/Import";
+import { Pit38 } from "./views/Pit38";
 import {
   ArrowLeftRight,
   BarChart3,
+  Landmark,
   PanelLeftClose,
   PanelLeftOpen,
   RefreshCw,
@@ -32,6 +34,7 @@ import {
 const SECTIONS = [
   { id: "info", label: "Portfel" },
   { id: "rebalance", label: "Rebalancing" },
+  { id: "tax", label: "Podatki" },
   { id: "data", label: "Dane i ustawienia" },
 ] as const;
 
@@ -83,6 +86,13 @@ const VIEWS = [
     section: "rebalance",
     icon: Scale,
     label: "Rebalancing",
+    perPortfolio: false,
+  },
+  {
+    id: "pit38",
+    section: "tax",
+    icon: Landmark,
+    label: "PIT-38",
     perPortfolio: false,
   },
   {
@@ -261,6 +271,7 @@ export function App() {
             {view === "annual" && <Annual id={portfolio} />}
             {view === "structure" && <Structure id={portfolio} />}
             {view === "rebalance" && <Rebalance onChange={reload} />}
+            {view === "pit38" && <Pit38 />}
             {view === "tags" && <Tags onChange={reload} />}
             {view === "operations" && <Operations onChange={reload} />}
             {view === "import" && <Import onChange={reload} />}
