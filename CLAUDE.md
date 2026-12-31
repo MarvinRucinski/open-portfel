@@ -28,13 +28,14 @@ npm run typecheck
 - `bonds.json` – parametry serii obligacji skarbowych, CPI (r/r, GUS), stopa ref. NBP.
 - `benchmarks.json` – definicje benchmarków.
 - `export-instructions.md` – instrukcje eksportu z brokerów, wyświetlane w zakładce Import.
+- `pit38.json` – ustawienia kalkulatora PIT-38 (tryb dnia podatkowego, ręczne włączenia/wyłączenia kont, odliczenia strat i straty sprzed historii). Tworzony przez UI PIT-38; jak reszta `data/` git-ignorowany.
 - `raw/myfund/` – surowy zrzut z myfund (jednorazowa migracja, nie ruszać).
 
 ## Kod
 
-- `src/engine/` – `engine.ts` (dzienne przeliczenie portfeli), `returns.ts` (TWR, MWR/XIRR), `rebalance.ts`, `bonds.ts`, `market.ts` (Yahoo, NBP, cache w `cache/`), `benchmarks.ts`, `store.ts`.
+- `src/engine/` – `engine.ts` (dzienne przeliczenie portfeli), `returns.ts` (TWR, MWR/XIRR), `rebalance.ts`, `bonds.ts`, `market.ts` (Yahoo, NBP, cache w `cache/`), `benchmarks.ts`, `tax.ts` (PIT-38 z księgi operacji: FIFO per konto+walor, dzień rozliczenia T+1/T+2, kurs NBP z dnia poprzedzającego, straty, dywidendy/WHT, złoto), `store.ts`. Testy podatkowe: `npm test` (`tax.test.ts`).
 - `src/importers/` – parsery XTB (.xlsx), mBank eMakler (.csv cp1250), Revolut X (.csv) + wykrywanie duplikatów. Konto pliku: numer z pliku (`brokerAccountNo`) albo jedyne konto danego brokera; `cashAccount` konta = gdzie księgować gotówkę (Revolut → „Gotówka”).
-- `src/server/index.ts` – API Hono (m.in. `GET /api/instrument/:portfel/:ticker` – dzienna historia wartości, wkładu netto i dywidend waloru). `web/src/` – UI React + ECharts; historia waloru otwiera się kliknięciem nazwy w Składzie i Rebalancingu (`views/Instrument.tsx`). Wspólny styl wykresów (kolory: wartość niebieska, wkład żółty ciągły, zysk zielony, kupno/sprzedaż zielone/czerwone kropki) – `web/src/chart.ts`; nowe wykresy budować na `timeBase`/`barBase` i `S`. Pełna historia notowań do wykresu kursu: `fetchYahooMax` (cache `cache/yahoo-max`).
+- `src/server/index.ts` – API Hono (m.in. `GET /api/instrument/:portfel/:ticker` – dzienna historia wartości, wkładu netto i dywidend waloru; `GET /api/pit38[?force=1]` + `PUT /api/pit38/settings` – raport PIT-38 i jego ustawienia). `web/src/` – UI React + ECharts; zakładka **PIT-38** (`views/Pit38.tsx`, sekcja menu „Podatki”) liczy podatek z operacji, nie z plików brokera. Wspólny styl wykresów (kolory: wartość niebieska, wkład żółty ciągły, zysk zielony, kupno/sprzedaż zielone/czerwone kropki) – `web/src/chart.ts`; nowe wykresy budować na `timeBase`/`barBase` i `S`. Pełna historia notowań do wykresu kursu: `fetchYahooMax` (cache `cache/yahoo-max`).
 
 ## Częste zadania
 
@@ -45,6 +46,7 @@ npm run typecheck
 - **Zmiana stopy NBP**: dopisz `{date, rate}` do `bonds.json → nbpRef` (wpływa na DOR/ROR).
 - **Nowa seria obligacji**: dopisz serię do `bonds.json → series` (firstRate, margin, typ) i walor `OSP_<SERIA>` z `source: {kind: "bond", series}`.
 - **Saldo gotówki mBank IKE**: plik eMaklera nie ma wpłat – użyj „Uzgodnij saldo” (tworzy DEPOSIT/WITHDRAWAL z `source: "reconcile"`).
+- **PIT-38 / rozliczenie roczne**: zakładka Podatki → PIT-38 liczy się z `operations.json` (nie z uploadu pliku). Najpierw zaimportuj raporty brokerów za dany rok. IKE/IKZE i obligacje są domyślnie wykluczone; zakres kont i tryb dnia podatkowego (auto/T+1/T+2/data) zmienisz w UI (zapis do `pit38.json`). Straty z księgi są przenoszone automatycznie (50% rocznie, 5 lat), straty sprzed historii wpisz ręcznie. Złoto fizyczne jest liczone osobno jako PIT-36 (reguła 6 mies.), a krypto jako osobne źródło (art. 30b) – nie mieszaj ich z papierami. Zasady i testy: `src/engine/tax.ts` + `npm test`.
 - Po ręcznej zmianie plików w `data/` UI przelicza się przy następnym zapytaniu po zmianie przez API; po edycji ręcznej zrestartuj `npm run dev` albo kliknij „Odśwież ceny”.
 
 ## Uwagi

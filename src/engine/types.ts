@@ -13,8 +13,10 @@ export type OpType =
 
 export interface Operation {
   id: string;
-  date: string; // YYYY-MM-DD
+  date: string; // YYYY-MM-DD (data transakcji / księgowania)
   time?: string; // HH:MM, optional
+  /** explicit settlement date (dzień rozliczenia = powstania przychodu); when absent the tax engine derives it */
+  settleDate?: string;
   portfolio: string; // portfolio id
   type: OpType;
   /** account holding the position (e.g. "mBank IKE", "XTB", "Fizycznie") */

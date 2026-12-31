@@ -9,6 +9,7 @@ import { computeAll, effectiveOperations, type MarketData } from '../engine/engi
 import { fetchYahooMax } from '../engine/market';
 import { annualStats, cpiAnnual, indexOfDate, periodStats, twrIndex } from '../engine/returns';
 import { rebalance, resolveTargets, type RebalanceMode } from '../engine/rebalance';
+import { getPit38, saveTaxSettings, type TaxSettings } from '../engine/tax';
 import { DATA, ROOT, loadState, newId, readJson, saveBrokerPrices, saveOperations, writeJson } from '../engine/store';
 import type { BrokerQuote } from '../importers/common';
 import type { Instrument, Model, Operation, TagTarget } from '../engine/types';
@@ -323,6 +324,31 @@ app.post('/api/reconcile', async (c) => {
   saveOperations([...state.operations, op]);
   invalidate();
   return c.json({ ok: true, diff, op });
+});
+
+// ---------- PIT-38 ----------
+app.get('/api/pit38', async (c) => {
+  try {
+    const force = c.req.query('force') === '1';
+    const report = await getPit38(force);
+    return c.json(report);
+  } catch (e: any) {
+    return c.json({ error: e.message }, 400);
+  }
+});
+
+app.put('/api/pit38/settings', async (c) => {
+  const body = (await c.req.json()) as Partial<TaxSettings>;
+  // only known keys, basic shape checks
+  const patch: Partial<TaxSettings> = {};
+  if (body.settlement === 'auto' || body.settlement === 'T1' || body.settlement === 'T2' || body.settlement === 'trade') patch.settlement = body.settlement;
+  if (body.dividendsGross === 'auto' || body.dividendsGross === 'gross' || body.dividendsGross === 'net') patch.dividendsGross = body.dividendsGross;
+  if (body.accountIncluded && typeof body.accountIncluded === 'object') patch.accountIncluded = body.accountIncluded;
+  if (body.lossDeduction && typeof body.lossDeduction === 'object') patch.lossDeduction = body.lossDeduction;
+  if (body.lossOpening && typeof body.lossOpening === 'object') patch.lossOpening = body.lossOpening as TaxSettings['lossOpening'];
+  saveTaxSettings(patch);
+  const report = await getPit38(false);
+  return c.json(report);
 });
 
 // ---------- import ----------
